@@ -3,7 +3,6 @@ package com.example.bookstore.mapper;
 import com.example.bookstore.config.MapperConfig;
 import com.example.bookstore.dto.BookDto;
 import com.example.bookstore.dto.CreateBookRequestDto;
-import com.example.bookstore.dto.UpdateBookRequestDto;
 import com.example.bookstore.model.Book;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
@@ -14,5 +13,5 @@ public interface BookMapper {
 
     Book toModel(CreateBookRequestDto bookDto);
 
-    void updateModel(UpdateBookRequestDto updateBookRequestDto, @MappingTarget Book book);
+    void updateModel(CreateBookRequestDto updateBookRequestDto, @MappingTarget Book book);
 }

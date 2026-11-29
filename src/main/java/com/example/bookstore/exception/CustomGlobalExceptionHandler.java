@@ -28,30 +28,28 @@ public class CustomGlobalExceptionHandler extends ResponseEntityExceptionHandler
     ) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", LocalDateTime.now());
-        body.put("status", HttpStatus.BAD_REQUEST);
         List<String> errors = ex.getBindingResult().getAllErrors().stream()
                 .map(this::getErrorMessage)
                 .toList();
         body.put("errors", errors);
-        return new ResponseEntity<>(body, headers, status);
+        return new ResponseEntity<>(body, headers, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<Object> handleEntityNotFoundException(RuntimeException e) {
-        Map<String, Object> body = buildErrorBody(HttpStatus.NOT_FOUND, e.getMessage());
+        Map<String, Object> body = buildErrorBody(e.getMessage());
         return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(DataProcessingException.class)
     public ResponseEntity<Object> handleDataProcessingException(RuntimeException e) {
-        Map<String, Object> body = buildErrorBody(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+        Map<String, Object> body = buildErrorBody(e.getMessage());
         return new ResponseEntity<>(body, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-    private Map<String, Object> buildErrorBody(HttpStatus status, String errorMessage) {
+    private Map<String, Object> buildErrorBody(String errorMessage) {
         Map<String, Object> body = new HashMap<>();
         body.put("timestamp", LocalDateTime.now());
-        body.put("status", status);
         body.put("errorMessage", errorMessage);
         return body;
     }

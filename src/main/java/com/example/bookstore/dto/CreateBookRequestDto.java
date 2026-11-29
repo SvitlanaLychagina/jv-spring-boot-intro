@@ -9,14 +9,14 @@ import lombok.Data;
 
 @Data
 public class CreateBookRequestDto {
-    @NotBlank(message = "title is required")
+    @NotBlank(message = "is required")
     private String title;
-    @NotBlank(message = "author is required")
+    @NotBlank(message = "is required")
     private String author;
     @Isbn
     private String isbn;
-    @NotNull(message = "price is required")
-    @Positive(message = "price must be positive")
+    @NotNull(message = "is required")
+    @Positive(message = "must be positive")
     private BigDecimal price;
     private String description;
     private String coverImage;

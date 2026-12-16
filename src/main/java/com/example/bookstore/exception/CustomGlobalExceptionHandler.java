@@ -47,6 +47,12 @@ public class CustomGlobalExceptionHandler extends ResponseEntityExceptionHandler
         return new ResponseEntity<>(body, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
+    @ExceptionHandler(RegistrationException.class)
+    public ResponseEntity<Object> handleRegistrationException(RuntimeException e) {
+        Map<String, Object> body = buildErrorBody(e.getMessage());
+        return new ResponseEntity<>(body, HttpStatus.CONFLICT);
+    }
+
     private Map<String, Object> buildErrorBody(String errorMessage) {
         Map<String, Object> body = new HashMap<>();
         body.put("timestamp", LocalDateTime.now());

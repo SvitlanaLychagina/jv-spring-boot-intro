@@ -3,6 +3,7 @@ package com.example.bookstore.validation;
 import com.example.bookstore.dto.user.UserRegistrationRequestDto;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import java.util.Objects;
 
 public class FieldMatchValidator implements
         ConstraintValidator<FieldMatch, UserRegistrationRequestDto> {
@@ -12,6 +13,6 @@ public class FieldMatchValidator implements
         if (requestDto.getPassword() == null || requestDto.getRepeatPassword() == null) {
             return false;
         }
-        return requestDto.getPassword().equals(requestDto.getRepeatPassword());
+        return Objects.equals(requestDto.getPassword(), requestDto.getRepeatPassword());
     }
 }
